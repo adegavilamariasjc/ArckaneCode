@@ -1,0 +1,37 @@
+Prompt Perfeito para Gerar Landing Page Futurista com React + Vite + Tailwind
+Crie uma landing page ultra moderna, futurista e elegante usando React, Vite e Tailwind CSS. A página deve ter como inspiração visual o estilo cyberpunk — tons fortes de azul, rosa, roxo, vermelho neon e fundos escuros com brilhos suaves.
+
+Estrutura da página:
+
+Header responsivo com logo do negócio centralizada ou à esquerda, botão de "Contato" à direita.
+Seção hero (principal) com título chamativo como "Conectando Inovação e Negócios", subtítulo descrevendo brevemente os serviços, e botões "Saiba Mais" e "Contrate Agora".
+Seção sobre os serviços , listando:
+Criação de Sites
+Aplicativos Web/Móveis
+Automações com N8N
+Chatbots com IA
+Soluções com Inteligência Artificial
+Totens de Autoatendimento
+Cada serviço deve vir acompanhado de uma pequena descrição e uma imagem ilustrativa (as imagens já estão incluídas no projeto).
+Seção por que escolher nós? com 3-4 ícones ou cards destacando benefícios como "Tecnologia Avançada", "Design Único", "Atendimento Personalizado".
+Depoimentos ou cases de sucesso (opcional, mas recomendado) com texto e foto de cliente.
+Rodapé com links importantes , redes sociais e formulário de contato simples (nome, email, mensagem).
+Requisitos técnicos:
+
+Use Tailwind CSS com classes personalizadas se necessário, mantendo o código limpo e legível.
+Garanta que a página seja responsiva (mobile-friendly).
+Utilize imagens placeholder ou reais fornecidas (indicar onde inseri-las).
+Adicione animações leves (como hover, transições de cor, fade-in) para dar dinamismo.
+Inclua comentários no código para facilitar futuras alterações.
+Estilo visual:
+
+Fundo escuro com gradientes neon.
+Textos claros com destaque nas palavras-chave.
+Botões com bordas levemente arredondadas e sombras neon.
+Cards com efeitos de hover suaves.
+Layout limpo, sem sobrecarga de elementos.
+Orientação adicional: 
+
+Se possível, inclua um componente interativo (ex: slider de depoimentos, menu dropdown).
+Evite bibliotecas externas desnecessárias (apenas Tailwind, React Router básico se houver navegação).
+Mantenha o projeto organizado com pastas: components, assets, pages, etc.

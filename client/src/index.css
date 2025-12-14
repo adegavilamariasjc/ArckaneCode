@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 14.3% 4.1%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --primary: 207 90% 54%;
+    --primary-foreground: 211 100% 99%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --accent: 60 4.8% 95.9%;
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --ring: 20 14.3% 4.1%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --primary: 207 90% 54%;
+    --primary-foreground: 211 100% 99%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 240 4.9% 83.9%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-primary dark text-foreground;
+  }
+}
+
+/* Custom styles for the cyberpunk theme */
+:root {
+  --primary-color: #000000;
+  --primary-light: #0a0a0a;
+  --secondary-color: #00ff41; /* Matrix green */
+  --secondary-light: #33ff71;
+  --accent-green: #00ff41;
+  --accent-blue: #4cc9f0;
+  --accent-cyan: #00ffff;
+  --neon-green: #00ff41;
+  --neon-blue: #4cc9f0;
+  --neon-cyan: #00ffff;
+  --dark-blue: #104a5e;
+}
+
+body {
+  background-color: var(--primary-color);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 255, 65, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(76, 201, 240, 0.05) 0%, transparent 50%);
+  color: #f8f9fa;
+  position: relative;
+}
+
+/* Matrix-style scan line overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 65, 0.03) 2px,
+      rgba(0, 255, 65, 0.03) 4px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Horizontal scan line effect */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: linear-gradient(
+    transparent 0%, 
+    rgba(32, 32, 32, 0.2) 50%, 
+    transparent 51%, 
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  animation: scanLine 10s linear infinite;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+/* Text effects */
+.text-glow-green {
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.7), 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 5px rgba(76, 201, 240, 0.7), 0 0 10px rgba(76, 201, 240, 0.5);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  position: relative;
+}
+
+.gradient-text::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+  filter: blur(10px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+/* Card effects */
+.card-glow:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.5), 0 0 30px rgba(76, 201, 240, 0.3);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+/* Horizontal neon line */
+.neon-line {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 255, 65, 0.5) 20%, 
+    rgba(0, 255, 65, 1) 50%, 
+    rgba(0, 255, 65, 0.5) 80%, 
+    transparent 100%
+  );
+  position: relative;
+  width: 100%;
+  margin: 2rem auto;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+}
+
+.neon-line::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(
+    rgba(0, 255, 65, 0.3) 0%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
+}
+
+/* Animated background grid */
+.cyber-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+}
+
+/* Custom button styles */
+.btn-primary {
+  @apply px-6 py-3 rounded-md bg-black border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff41]/10 hover:shadow-[0_0_15px_rgba(0,255,65,0.5)] transition-all duration-300 font-medium;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-md bg-transparent border border-[#4cc9f0] text-[#4cc9f0] hover:border-[#00ff41] hover:bg-[#4cc9f0]/10 hover:shadow-[0_0_15px_rgba(76,201,240,0.5)] transition-all duration-300 font-medium;
+}
+
+/* Mobile menu animations */
+.mobile-menu-enter {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.mobile-menu-enter-active {
+  max-height: 500px;
+  transition: max-height 0.3s ease-in;
+}
+
+.mobile-menu-exit {
+  max-height: 500px;
+}
+
+.mobile-menu-exit-active {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+/* Neon shadows */
+.shadow-neon-green {
+  box-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+}
+
+.shadow-neon-blue {
+  box-shadow: 0 0 5px #4cc9f0, 0 0 10px #4cc9f0;
+}
+
+.shadow-neon-cyan {
+  box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+}
+
+/* Animation keyframes */
+@keyframes pulse {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* Advanced effect animations */
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 0.99; }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.4; }
+}
+
+@keyframes matrix-digits {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+@keyframes glitchHorizontal {
+  0% { transform: translate(0); }
+  25% { transform: translate(5px); }
+  50% { transform: translate(-5px); }
+  75% { transform: translate(0px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch {
+  2%, 8%, 20%, 47%, 54%, 71%, 98% {
+    transform: translate(-2px, 0) skew(3.3deg);
+  }
+  4%, 12%, 25%, 50%, 58%, 79%, 96% {
+    transform: translate(2px, 0) skew(-3.3deg);
+  }
+  6%, 31%, 75%, 87% {
+    transform: translate(0, 0) skew(0deg);
+  }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Light beam pulse animation */
+@keyframes lightBeamPulse {
+  0%, 100% { 
+    opacity: 0.05; 
+    transform: scale(0.9) translateY(0px); 
+  }
+  50% { 
+    opacity: 0.2; 
+    transform: scale(1.05) translateY(-10px); 
+  }
+}
+
+/* Data stream effect */
+.data-stream {
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 255, 65, 0.4) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  animation: matrix-digits 8s linear infinite;
+}
